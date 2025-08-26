@@ -60,4 +60,14 @@ public class EmployeeController {
         }
     }
 
+    @GetMapping("/getById/{id}")
+    public ResponseEntity getById(@PathVariable Long id){
+        try{
+            Employee emp = employeeService.getById(id);
+            return new ResponseEntity(emp, HttpStatus.ACCEPTED);
+        }catch (Exception e){
+            return new ResponseEntity(e.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
 }

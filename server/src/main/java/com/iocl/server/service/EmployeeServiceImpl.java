@@ -49,4 +49,12 @@ public class EmployeeServiceImpl implements EmployeeService {
          employeeRepo.deleteById(id);
          return  employee;
     }
+
+    @Override
+    public Employee getById(Long id) {
+        Employee employee = employeeRepo.findById(id).orElseThrow(()-> new EmployeeNotFoundException("Invalid Employee"));
+        System.out.println("Employee in emp serviceImp---- "+ employee);
+        return employee;
+
+    }
 }
